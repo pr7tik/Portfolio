@@ -4,23 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pratik Rao | Developer Portfolio</title>
+
+  <!-- Main Stylesheet -->
   <link rel="stylesheet" href="style.css" />
+
+  <!-- Google Web Fonts: Fira Code (Monospace) & Inter (Body/Headings) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 </head>
 <body>
 
+  <!-- Interactive Particle Background Canvas -->
   <canvas id="bg-canvas"></canvas>
+
+  <!-- Ambient Blurred Glowing Blobs -->
   <div class="blob blob-purple"></div>
   <div class="blob blob-blue"></div>
 
+  <!-- =========================================================================
+       NAVIGATION BAR
+       ========================================================================= -->
   <header class="navbar" id="navbar">
     <div class="nav-container">
+      <!-- Invisible spacer to keep the center nav-links pill perfectly centered -->
       <div class="nav-left-space"></div>
 
+      <!-- Centered Capsule Navigation Menu -->
       <nav class="nav-links" id="nav-links">
+        <!-- Animated sliding capsule indicator -->
         <div class="nav-capsule" id="nav-capsule"></div>
         <a href="#home" class="nav-link active">Home</a>
         <a href="#about" class="nav-link">About</a>
@@ -29,6 +44,7 @@
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
 
+      <!-- Quick Social Profile Links & Mobile Hamburger -->
       <div class="nav-actions">
         <a href="https://github.com/pr7tik" target="_blank" class="nav-social-btn" aria-label="GitHub">
           <i class="fa-brands fa-github"></i>
@@ -36,6 +52,7 @@
         <a href="https://www.linkedin.com/in/pratik-rao-b82819448/" target="_blank" class="nav-social-btn" aria-label="LinkedIn">
           <i class="fa-brands fa-linkedin-in"></i>
         </a>
+        <!-- Mobile Navigation Toggle Button -->
         <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
           <span></span><span></span><span></span>
         </button>
@@ -44,20 +61,26 @@
   </header>
 
   <main>
+    <!-- =======================================================================
+         HERO SECTION
+         ======================================================================= -->
     <section class="hero" id="home">
+      <!-- Large Geometric Purple Gradient Patch (Left) -->
       <div class="hero-purple-patch"></div>
-      <div class="hero-3d-portfolio">&lt;Portfolio /&gt;</div>
 
       <div class="hero-layout">
+        <!-- Hero Introduction & Pitch (Left Column) -->
         <div class="hero-content">
-          <h1 class="hero-title fade-in">
+          <h1 class="hero-title fade-in" style="font-weight: 700;">
             Hi, I'm Pratik Rao
           </h1>
 
+          <!-- Dynamic Typewriter Subtitle Pill -->
           <div class="hero-subtitle-pill fade-in">
             <span class="subtitle-text">I am a <span class="typing-text" id="typing-text"></span><span class="cursor">&nbsp;</span></span>
           </div>
 
+          <!-- Developer Philosophy Quote with Magenta Bar -->
           <div class="hero-quote-box fade-in">
             <p class="hero-quote">Breaking Things &amp; Building Better Ones. ⚡</p>
           </div>
@@ -67,6 +90,7 @@
             data structures, algorithms, and systems.
           </p>
 
+          <!-- Primary Call to Action Buttons -->
           <div class="hero-cta fade-in">
             <a href="#projects" class="btn btn-primary">
               <span>View My Work</span>
@@ -76,34 +100,47 @@
           </div>
         </div>
 
+        <!-- Tux Mascot with Glowing Lamp & Live Laptop Terminal (Right Column) -->
         <div class="hero-mascot-wrapper fade-in">
           <div class="tux-container">
+            <!-- Radial Backdrop Glow -->
             <div class="tux-ambient-glow"></div>
+
+            <!-- Detailed Tux Illustration with Lamp SVG -->
             <svg class="tux-svg" viewBox="0 0 360 420" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
+                <!-- Overhead Conical Light Beam Gradient -->
                 <linearGradient id="lampCone" x1="180" y1="80" x2="180" y2="400" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.5" />
                   <stop offset="25%" stop-color="#818cf8" stop-opacity="0.25" />
                   <stop offset="70%" stop-color="#a855f7" stop-opacity="0.12" />
                   <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
                 </linearGradient>
+
+                <!-- Lamp Bulb Glow Gradient -->
                 <radialGradient id="lampBulbGlow" cx="180" cy="78" r="30" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
                   <stop offset="40%" stop-color="#38bdf8" stop-opacity="0.8" />
                   <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
                 </radialGradient>
+
+                <!-- Penguin Body Gradient Shading -->
                 <linearGradient id="tuxShading" x1="180" y1="170" x2="180" y2="370" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#1e293b" />
                   <stop offset="100%" stop-color="#090d16" />
                 </linearGradient>
+
+                <!-- Glowing Laptop Screen Gradient -->
                 <linearGradient id="screenGrad" x1="120" y1="280" x2="240" y2="340" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#0284c7" />
                   <stop offset="100%" stop-color="#0f172a" />
                 </linearGradient>
               </defs>
 
+              <!-- Conical Lamp Light Shining Down -->
               <path d="M180 80 L60 400 L300 400 Z" fill="url(#lampCone)" class="lamp-light-beam" />
 
+              <!-- Overhead Lamp Stand, Shade & Pulsing Bulb -->
               <g class="lamp-stand">
                 <path d="M310 395 C310 210 260 55 198 62" stroke="#64748b" stroke-width="7" stroke-linecap="round" fill="none" />
                 <path d="M198 62 L180 72" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" fill="none" />
@@ -112,6 +149,7 @@
                 <circle cx="180" cy="78" r="24" fill="url(#lampBulbGlow)" class="bulb-pulse" />
               </g>
 
+              <!-- Tux Body, Belly, Eyes, Beak and Flippers -->
               <g class="tux-body">
                 <ellipse cx="120" cy="385" rx="46" ry="17" fill="#f59e0b" stroke="#d97706" stroke-width="2" />
                 <ellipse cx="240" cy="385" rx="46" ry="17" fill="#f59e0b" stroke="#d97706" stroke-width="2" />
@@ -120,6 +158,7 @@
 
                 <ellipse cx="180" cy="295" rx="60" ry="74" fill="#f8fafc" />
 
+                <!-- Eyes & Pupils with Highlights -->
                 <ellipse cx="158" cy="216" rx="14" ry="19" fill="#ffffff" />
                 <ellipse cx="202" cy="216" rx="14" ry="19" fill="#ffffff" />
                 <circle cx="160" cy="218" r="7.5" fill="#0f172a" />
@@ -127,12 +166,15 @@
                 <circle cx="163" cy="214" r="2.8" fill="#ffffff" />
                 <circle cx="201" cy="214" r="2.8" fill="#ffffff" />
 
+                <!-- Beak -->
                 <path d="M162 230 Q180 225 198 230 Q180 260 162 230 Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.5" />
 
+                <!-- Flippers/Wings -->
                 <path d="M96 245 C78 275 84 315 110 335 C116 318 116 288 106 255 Z" fill="#0f172a" />
                 <path d="M264 245 C282 275 276 315 250 335 C244 318 244 288 254 255 Z" fill="#0f172a" />
               </g>
 
+              <!-- Laptop Device with Live Terminal Output -->
               <g class="laptop-group">
                 <path d="M115 352 L245 352 L268 376 L92 376 Z" fill="#1e293b" stroke="#334155" stroke-width="2" />
                 <rect x="126" y="356" width="108" height="15" rx="2" fill="#0f172a" />
@@ -140,10 +182,12 @@
                 <path d="M120 286 L240 286 L246 352 L114 352 Z" fill="#090d16" stroke="#38bdf8" stroke-width="2" />
                 <rect x="125" y="291" width="110" height="56" rx="2" fill="url(#screenGrad)" class="screen-glow" />
 
+                <!-- Script-Targeted Live Terminal Text -->
                 <text id="laptop-terminal-text" x="133" y="322" font-family="'Fira Code', monospace" font-size="12" fill="#ffffff" font-weight="600">&gt; hello</text>
                 <rect id="laptop-terminal-cursor" x="194" y="312" width="6" height="12" fill="#38bdf8" />
               </g>
 
+              <!-- Animated Typing Paws -->
               <ellipse cx="132" cy="354" rx="14" ry="9" fill="#0f172a" class="tux-paw-left" />
               <ellipse cx="228" cy="354" rx="14" ry="9" fill="#0f172a" class="tux-paw-right" />
             </svg>
@@ -152,7 +196,11 @@
       </div>
     </section>
 
+    <!-- =======================================================================
+         ABOUT SECTION
+         ======================================================================= -->
     <section class="section about" id="about">
+      <!-- Right Geometric Background Patch -->
       <div class="about-purple-patch"></div>
 
       <div class="container">
@@ -162,6 +210,7 @@
           <div class="section-line"></div>
         </div>
 
+        <!-- Glassmorphism About Cards -->
         <div class="about-grid">
           <div class="about-card glass reveal">
             <div class="card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
@@ -195,6 +244,9 @@
       </div>
     </section>
 
+    <!-- =======================================================================
+         SKILLS & TOOLKIT SECTION
+         ======================================================================= -->
     <section class="section skills" id="skills">
       <div class="container">
         <div class="section-header reveal">
@@ -204,6 +256,7 @@
         </div>
 
         <div class="skills-wrapper">
+          <!-- Programming Languages -->
           <div class="skill-category glass reveal">
             <h3><i class="fa-solid fa-code"></i> Languages</h3>
             <div class="chips-container">
@@ -215,6 +268,7 @@
             </div>
           </div>
 
+          <!-- Tools and OS Environment -->
           <div class="skill-category glass reveal delay-1">
             <h3><i class="fa-solid fa-screwdriver-wrench"></i> Tools &amp; Environment</h3>
             <div class="chips-container">
@@ -226,6 +280,7 @@
             </div>
           </div>
 
+          <!-- Focus Areas & Core Concepts -->
           <div class="skill-category glass reveal delay-2">
             <h3><i class="fa-solid fa-compass"></i> Focus Areas</h3>
             <div class="chips-container">
@@ -237,6 +292,7 @@
           </div>
         </div>
 
+        <!-- Terminal Command Line Highlight -->
         <div class="terminal-quote glass reveal">
           <code>
             <span class="prompt">$</span> echo "Learning. Building. Improving. One commit at a time."
@@ -245,6 +301,9 @@
       </div>
     </section>
 
+    <!-- =======================================================================
+         PROJECTS SHOWCASE SECTION
+         ======================================================================= -->
     <section class="section projects" id="projects">
       <div class="container">
         <div class="section-header reveal">
@@ -254,6 +313,7 @@
         </div>
 
         <div class="projects-grid">
+          <!-- Project Card 1 -->
           <article class="project-card glass reveal">
             <div class="project-top">
               <i class="fa-regular fa-folder project-folder"></i>
@@ -275,6 +335,7 @@
             </ul>
           </article>
 
+          <!-- Project Card 2 -->
           <article class="project-card glass reveal delay-1">
             <div class="project-top">
               <i class="fa-regular fa-folder project-folder"></i>
@@ -295,6 +356,7 @@
             </ul>
           </article>
 
+          <!-- Project Card 3 -->
           <article class="project-card glass reveal delay-2">
             <div class="project-top">
               <i class="fa-regular fa-folder project-folder"></i>
@@ -318,7 +380,11 @@
       </div>
     </section>
 
+    <!-- =======================================================================
+         CONTACT SECTION
+         ======================================================================= -->
     <section class="section contact" id="contact">
+      <!-- Bottom-Left Geometric Purple Gradient Patch -->
       <div class="contact-purple-patch"></div>
 
       <div class="container">
@@ -335,11 +401,13 @@
             or talk about Linux setups, my inbox is always open!
           </p>
 
+          <!-- Direct Mail Button -->
           <a href="mailto:pr7tik@gmail.com" class="btn btn-primary email-btn">
             <i class="fa-regular fa-envelope"></i>
             <span>Say Hello (pr7tik@gmail.com)</span>
           </a>
 
+          <!-- Social Channels Row -->
           <div class="social-links-row">
             <a href="https://github.com/pr7tik" target="_blank" class="social-link-item">
               <i class="fa-brands fa-github"></i>
@@ -359,6 +427,9 @@
     </section>
   </main>
 
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
   <footer class="footer">
     <div class="container footer-content">
       <p>Designed &amp; Built by <strong>Pratik Rao</strong></p>
@@ -366,6 +437,7 @@
     </div>
   </footer>
 
+  <!-- Main JavaScript File -->
   <script src="script.js"></script>
 </body>
 </html>
