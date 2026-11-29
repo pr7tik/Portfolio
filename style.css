@@ -111,13 +111,10 @@ html {
 }
 
 .glass:hover {
-  transform: translateY(-12px) scale(1.025);
-  border-color: rgba(167, 139, 250, 0.85);
+  transform: translateY(-8px);
+  border-color: rgba(167, 139, 250, 0.248);
   background: rgba(22, 32, 56, 0.82);
-  box-shadow: 
-    0 20px 40px -10px var(--glow-color),
-    0 0 30px 4px var(--glow-secondary),
-    inset 0 0 15px rgba(139, 92, 246, 0.2);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); /* Clean dark shadow with no glow */
   z-index: 5;
 }
 
@@ -181,18 +178,19 @@ html {
   visibility: hidden;
 }
 
+/* Slanted parallelogram outline indicator that slides between nav items */
 .nav-capsule {
   position: absolute;
-  top: 4px;
+  top: 0;
   left: 0;
-  height: calc(100% - 8px);
+  height: 100%;
   width: 0;
-  background: rgba(255, 255, 255, 0.11);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 7px;
+  background: rgba(139, 92, 246, 0.12);
+  border: 1.5px solid #8b5cf6;
+  border-radius: 2px;
+  transform: skewX(-18deg);
   pointer-events: none;
   transition: left 0.28s cubic-bezier(0.25, 1, 0.5, 1), width 0.28s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s ease;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   z-index: 1;
   opacity: 0;
 }
@@ -201,24 +199,23 @@ html {
   color: #ffffff;
 }
 
+/* GitHub & LinkedIn icons: static on hover (no pop-out or box) */
 .nav-social-btn {
   color: var(--text-muted);
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   width: 34px;
   height: 34px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  transition: color var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+  transition: color var(--transition-fast);
 }
+
 
 .nav-social-btn:hover {
   color: #ffffff;
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.12);
-  transform: translateY(-2px);
 }
 
 .menu-toggle {
@@ -380,12 +377,12 @@ html {
   background: linear-gradient(135deg, #7c3aed, #4f46e5);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.5);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); /* Subtle dark shadow instead of intense purple */
 }
 
 .btn-primary:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.7);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
 }
 
 .btn-secondary {
@@ -619,15 +616,15 @@ html {
   font-size: 0.85rem;
   color: var(--text-muted);
   font-family: 'Fira Code', monospace;
-  transition: all var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
 
 .chip:hover {
-  background: rgba(139, 92, 246, 0.25);
-  border-color: var(--accent-purple);
+  border-color: rgba(167, 139, 250, 0.248);
+  background: rgba(22, 32, 56, 0.82);
   color: #fff;
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+  transform: none;
+  box-shadow: none;
 }
 
 .chip i {
@@ -799,12 +796,13 @@ html {
   transition: all var(--transition-fast);
 }
 
+/* Change box-shadow to none or remove it */
 .social-link-item:hover {
   color: var(--text-main);
   background: rgba(139, 92, 246, 0.15);
   border-color: var(--accent-purple);
   transform: translateY(-4px) scale(1.05);
-  box-shadow: 0 8px 18px rgba(139, 92, 246, 0.35);
+  box-shadow: none;
 }
 
 /* ==========================================================================
@@ -934,23 +932,6 @@ html {
   padding: 0;
   backdrop-filter: none;
   box-shadow: none;
-}
-
-.nav-capsule {
-  position: absolute;
-  bottom: 0;
-  top: auto;
-  left: 0;
-  height: 2px;
-  width: 0;
-  background: linear-gradient(90deg, #a78bfa, #38bdf8);
-  border: none;
-  border-radius: 2px;
-  pointer-events: none;
-  transition: left 0.28s cubic-bezier(0.25, 1, 0.5, 1), width 0.28s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s ease;
-  box-shadow: none;
-  z-index: 1;
-  opacity: 0;
 }
 
 .nav-link {

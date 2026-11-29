@@ -107,21 +107,6 @@ function updateCapsule(targetElement) {
   navCapsule.style.opacity = "1";
 }
 
-/* Glide capsule to hovered nav item */
-navLinks.forEach((link) => {
-  link.addEventListener("mouseenter", () => {
-    updateCapsule(link);
-  });
-});
-
-/* Return capsule to current active nav item when cursor leaves menu */
-navLinksContainer.addEventListener("mouseleave", () => {
-  const activeLink = document.querySelector(".nav-link.active");
-  if (activeLink) {
-    updateCapsule(activeLink);
-  }
-});
-
 /* Initialize typewriter, laptop terminal, capsule, and copyright year on load */
 document.addEventListener("DOMContentLoaded", () => {
   typeEffect();
